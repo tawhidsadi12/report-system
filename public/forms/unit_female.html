@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="bn" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ইউনিট সংগঠনের মাসিক রিপোর্ট (মহিলা)</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali:wght@400;600;700&family=Noto+Sans+Bengali:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #1a2e5a;
+    --navy-mid: #2a4480;
+    --navy-light: #e8edf7;
+    --navy-border: #a0b2d8;
+    --rust: #b84a1a;
+    --rust-light: #fdf0eb;
+    --dark: #0d1a30;
+    --text: #1c2a40;
+    --muted: #607080;
+    --bg: #f2f4f9;
+    --table-head: #1a2e5a;
+    --table-alt: #edf0f8;
+    --shadow: 0 2px 12px rgba(26,46,90,0.1);
+    --radius: 8px;
+  }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:'Noto Sans Bengali',sans-serif; background:var(--bg); color:var(--text); font-size:14px; }
+
+  .header {
+    background: linear-gradient(135deg, var(--navy) 0%, #0d1a38 100%);
+    color:white; text-align:center; padding:24px 20px 18px;
+    box-shadow:0 4px 20px rgba(0,0,0,.3); position:relative;
+  }
+  .header::after {
+    content:''; position:absolute; bottom:0; left:0; right:0; height:3px;
+    background: linear-gradient(90deg, var(--rust), #e8a060, var(--rust));
+  }
+  .header-bismillah { font-family:'Noto Serif Bengali',serif; font-size:16px; color:#a8c0e8; margin-bottom:7px; }
+  .header h1 { font-family:'Noto Serif Bengali',serif; font-size:22px; font-weight:700; margin-bottom:3px; }
+  .header-badge-row { display:flex; justify-content:center; gap:10px; margin-top:8px; flex-wrap:wrap; }
+  .badge { display:inline-block; padding:3px 14px; border-radius:20px; font-size:11px; font-weight:700; }
+  .badge-blue { background:var(--navy-mid); color:#d0e0ff; border:1px solid #4060a0; }
+  .badge-rust { background:var(--rust); color:white; }
+
+  .meta-bar {
+    background:white; border-bottom:2px solid var(--navy-border);
+    padding:12px 20px; display:flex; flex-wrap:wrap; gap:10px;
+    box-shadow:var(--shadow);
+  }
+  .fg { display:flex; align-items:center; gap:7px; flex:1; min-width:155px; }
+  .fg label { font-size:12px; color:var(--muted); white-space:nowrap; font-weight:500; }
+  .fg input, .fg select {
+    border:1px solid var(--navy-border); border-radius:5px; padding:5px 8px;
+    font-family:'Noto Sans Bengali',sans-serif; font-size:13px; color:var(--text);
+    background:var(--bg); flex:1; outline:none; transition:border-color .2s;
+  }
+  .fg input:focus, .fg select:focus { border-color:var(--navy); }
+
+  .app { display:flex; min-height:calc(100vh - 175px); }
+  .sidebar {
+    width:220px; flex-shrink:0; background:white;
+    border-right:1px solid var(--navy-border);
+    position:sticky; top:0; height:100vh; overflow-y:auto;
+    padding:12px 0; box-shadow:2px 0 8px rgba(0,0,0,.05);
+  }
+  .sidebar-title { font-size:10px; font-weight:700; color:var(--muted); text-transform:uppercase;
+    letter-spacing:.5px; padding:0 13px 9px; border-bottom:1px solid var(--navy-border); margin-bottom:6px; }
+  .nav-item {
+    display:flex; align-items:center; gap:8px; padding:8px 13px;
+    cursor:pointer; border-left:3px solid transparent; font-size:13px;
+    color:var(--text); line-height:1.4; transition:all .2s;
+  }
+  .nav-item:hover { background:var(--navy-light); color:var(--navy); }
+  .nav-item.active { background:var(--navy-light); border-left-color:var(--navy); color:var(--navy); font-weight:600; }
+  .nav-num {
+    width:21px; height:21px; background:var(--navy-light); border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    font-size:10px; font-weight:700; color:var(--navy); flex-shrink:0;
+  }
+  .nav-item.active .nav-num { background:var(--navy); color:white; }
+
+  .main { flex:1; padding:20px; overflow-x:auto; }
+  .section { display:none; }
+  .section.active { display:block; animation:fadeIn .3s ease; }
+  @keyframes fadeIn { from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)} }
+
+  .section-header {
+    display:flex; align-items:center; gap:11px; margin-bottom:16px;
+    padding-bottom:11px; border-bottom:2px solid var(--navy);
+  }
+  .section-icon {
+    width:36px; height:36px; background:var(--navy); color:white;
+    border-radius:8px; display:flex; align-items:center; justify-content:center;
+    font-size:16px; flex-shrink:0;
+  }
+  .section-header h2 { font-family:'Noto Serif Bengali',serif; font-size:16px; color:var(--navy); font-weight:700; }
+  .section-header p { font-size:12px; color:var(--muted); margin-top:2px; }
+
+  .subsection { background:white; border-radius:var(--radius); border:1px solid var(--navy-border); margin-bottom:14px; overflow:hidden; box-shadow:var(--shadow); }
+  .subsection-title {
+    background:var(--navy-light); border-bottom:1px solid var(--navy-border);
+    padding:8px 13px; font-weight:600; font-size:13px; color:var(--navy);
+    display:flex; align-items:center; gap:7px;
+  }
+  .subsection-title::before { content:''; width:4px; height:14px; background:var(--navy); border-radius:2px; }
+  .subsection-body { padding:12px; }
+
+  .rtable { width:100%; border-collapse:collapse; font-size:13px; }
+  .rtable th { background:var(--table-head); color:white; padding:8px 9px; text-align:center; font-weight:600; border:1px solid #122050; white-space:nowrap; }
+  .rtable td { padding:6px 8px; border:1px solid var(--navy-border); vertical-align:middle; }
+  .rtable tr:nth-child(even) td { background:var(--table-alt); }
+  .rtable tr:hover td { background:#dce3f5; }
+  .rtable .lc { font-weight:500; color:var(--text); background:white!important; }
+  .rtable tr:nth-child(even) .lc { background:var(--table-alt)!important; }
+  .rtable tr:hover .lc { background:#dce3f5!important; }
+  .tc { text-align:center; }
+  .total-row td { background:#d0daf0!important; font-weight:700; color:var(--navy); }
+  .shaded { background:#ccc!important; }
+
+  input[type="text"],input[type="number"],textarea {
+    width:100%; border:1px solid #b8c8e0; border-radius:4px; padding:5px 7px;
+    font-family:'Noto Sans Bengali',sans-serif; font-size:13px; background:#f8f9fd;
+    outline:none; transition:border-color .2s,box-shadow .2s; color:var(--text);
+  }
+  input[type="text"]:focus,input[type="number"]:focus,textarea:focus {
+    border-color:var(--navy); box-shadow:0 0 0 3px rgba(26,46,90,.1);
+  }
+  input[type="number"] { text-align:center; }
+
+  .dual-table { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  @media(max-width:768px){.dual-table{grid-template-columns:1fr;}}
+  .form-row { display:flex; flex-wrap:wrap; gap:10px; margin-bottom:10px; }
+  .ff { flex:1; min-width:170px; }
+  .ff label { display:block; font-size:12px; color:var(--muted); margin-bottom:3px; font-weight:500; }
+  .form-note { font-size:11px; color:var(--muted); font-style:italic; margin-top:6px; padding:5px 8px; background:#f6f8fd; border-left:3px solid var(--navy-border); border-radius:3px; }
+  .ifield { display:flex; align-items:center; gap:8px; margin-bottom:10px; }
+  .ifield label { font-size:13px; color:var(--text); white-space:nowrap; font-weight:500; min-width:180px; }
+
+  .bm-table { width:100%; border-collapse:collapse; }
+  .bm-table th { background:var(--navy); color:white; padding:9px; text-align:center; border:1px solid #122050; }
+  .bm-table td { padding:7px 9px; border:1px solid var(--navy-border); }
+  .bm-table tr:nth-child(even) td { background:var(--table-alt); }
+
+  .remark-box { border:1px solid var(--navy-border); border-radius:6px; padding:11px; background:white; margin-top:12px; }
+  .remark-box label { display:block; font-size:13px; font-weight:600; color:var(--navy); margin-bottom:5px; }
+  .remark-box textarea { min-height:60px; resize:vertical; }
+
+  .action-bar {
+    background:white; border-top:1px solid var(--navy-border); padding:11px 20px;
+    display:flex; justify-content:space-between; align-items:center; gap:10px;
+    position:sticky; bottom:0; z-index:10; box-shadow:0 -4px 12px rgba(0,0,0,.08);
+  }
+  .btn { padding:9px 20px; border-radius:6px; font-family:'Noto Sans Bengali',sans-serif; font-size:13px; font-weight:600; cursor:pointer; border:none; transition:all .2s; display:flex; align-items:center; gap:5px; }
+  .btn-primary { background:var(--navy); color:white; }
+  .btn-primary:hover { background:#122050; transform:translateY(-1px); box-shadow:0 4px 12px rgba(26,46,90,.3); }
+  .btn-secondary { background:var(--rust); color:white; }
+  .btn-secondary:hover { background:#963a12; }
+  .btn-outline { background:white; color:var(--navy); border:2px solid var(--navy); }
+  .btn-outline:hover { background:var(--navy-light); }
+  .btn-group { display:flex; gap:8px; }
+
+  @media print {
+    .sidebar,.action-bar,.meta-bar{display:none!important;}
+    .section{display:block!important;page-break-after:always;}
+    .main{padding:0;} .app{display:block;} body{background:white;}
+  }
+  ::-webkit-scrollbar{width:5px;height:5px;}
+  ::-webkit-scrollbar-track{background:var(--bg);}
+  ::-webkit-scrollbar-thumb{background:var(--navy-border);border-radius:3px;}
+  ::-webkit-scrollbar-thumb:hover{background:var(--navy);}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-bismillah">বিসমিল্লাহির রাহমানির রাহীম</div>
+  <h1>ইউনিট সংগঠনের মাসিক রিপোর্ট</h1>
+  <div class="header-badge-row">
+    <span class="badge badge-blue">ইউনিট (পুরুষ) - ফরম ক</span>
+    <span class="badge badge-rust">মহিলা বিভাগ</span>
+  </div>
+</div>
+
+<div class="meta-bar">
+  <div class="fg"><label>মাস:</label><input type="text" id="month" placeholder="মাস"></div>
+  <div class="fg"><label>সন:</label><input type="text" id="year" placeholder="সন"></div>
+  <div class="fg"><label>ইউনিটের নাম:</label><input type="text" id="unitname" placeholder="নাম"></div>
+  <div class="fg"><label>ওয়ার্ড নং:</label><input type="text" id="ward" placeholder="নং"></div>
+  <div class="fg"><label>উপজেলা/থানা:</label><input type="text" id="upazila" placeholder="নাম"></div>
+  <div class="fg"><label>ইউনিট সভাপতির নাম:</label><input type="text" id="president" placeholder="নাম"></div>
+  <div class="fg"><label>ইউনিটের ধরন:</label>
+    <select id="unittype">
+      <option>সাধারণ</option><option>উলামা</option><option>পেশাজীবী</option><option>শ্রম</option><option>যুব</option>
+    </select>
+  </div>
+</div>
+
+<div class="app">
+<div class="sidebar">
+  <div class="sidebar-title">বিভাগসমূহ</div>
+  <div class="nav-item active" onclick="show('s1',this)"><span class="nav-num">ক</span> দাওয়াত ও তাবলিগ</div>
+  <div class="nav-item" onclick="show('s2',this)"><span class="nav-num">খ</span> বিভাগ ভিত্তিক তথ্য</div>
+  <div class="nav-item" onclick="show('s3',this)"><span class="nav-num">গ</span> দাওয়াহ ও প্রকাশনা</div>
+  <div class="nav-item" onclick="show('s4',this)"><span class="nav-num">ঘ</span> কর্মসূচি বাস্তবায়ন</div>
+  <div class="nav-item" onclick="show('s5',this)"><span class="nav-num">৫</span> সংগঠন - জনশক্তি</div>
+  <div class="nav-item" onclick="show('s6',this)"><span class="nav-num">৬</span> প্রশিক্ষণ</div>
+  <div class="nav-item" onclick="show('s7',this)"><span class="nav-num">৭</span> সমাজ সংস্কার ও সেবা</div>
+  <div class="nav-item" onclick="show('s8',this)"><span class="nav-num">৮</span> রাষ্ট্রীয় সংস্কার</div>
+  <div class="nav-item" onclick="show('s9',this)"><span class="nav-num">৯</span> বাইতুলমাল</div>
+</div>
+
+<div class="main">
+
+<!-- ====== S1: DAWAT ====== -->
+<div id="s1" class="section active">
+  <div class="section-header">
+    <div class="section-icon">🕌</div>
+    <div><h2>ক) দাওয়াত ও তাবলিগ</h2></div>
+  </div>
+
+  <div class="subsection">
+    <div class="subsection-title">জনসাধারণের মাঝে সর্বমোট দাওয়াত প্রদান</div>
+    <div class="subsection-body">
+      <div class="form-row">
+        <div class="ff"><label>জনসাধারণের মাঝে সর্বমোট দাওয়াত প্রদান সংখ্যা*:</label><input type="number"></div>
+        <div class="ff"><label>টার্গেট:</label><input type="number"></div>
+      </div>
+      <p class="form-note">*দাওয়াত ও তাবলিগের 'ক' এর অধীনে ক্রমিক ১-৪নং পর্যন্ত দাওয়াত প্রদানের মোট সংখ্যা যোগ করে এখানে বসাতে হবে।</p>
+    </div>
+  </div>
+
+  <div class="subsection">
+    <div class="subsection-title">১. নিয়মিত গ্রুপভিত্তিক দাওয়াত</div>
+    <div class="subsection-body">
+      <table class="rtable">
+        <thead><tr><th>কতটি গ্রুপ বের হয়েছে</th><th>অংশগ্রহণকারীর সংখ্যা</th><th>কতজনের নিকট দাওয়াত পৌঁছানো হয়েছে</th><th>কতজন সহযোগী সদস্য হয়েছেন</th></tr></thead>
+        <tbody>
+          <tr><td><input type="number"></td><td><input type="number"></td><td><input type="number"></td><td><input type="number"></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="subsection">
+    <div class="subsection-title">২. ব্যক্তিগত ও টার্গেটভিত্তিক দাওয়াত</div>
+    <div class="subsection-body">
+      <div class="dual-table">
+        <table class="rtable">
+          <thead><tr><th>বিবরণ</th><th>সদস্য (রুকন)</th><th>কর্মী</th></tr></thead>
+          <tbody>
+            <tr><td class="lc">মোট জনশক্তি সংখ্যা</td><td><input type="number"></td><td><input type="number"></td></tr>
+            <tr><td class="lc">কতজন ব্যক্তিগতভাবে দাওয়াতি কাজ করেছেন</td><td><input type="number"></td><td><input type="number"></td></tr>
+          </tbody>
+        </table>
+        <table class="rtable">
+          <thead><tr><th>বিবরণ</th><th>সংখ্যা</th></tr></thead>
+          <tbody>
+            <tr><td class="lc">কতজনের নিকট দাওয়াত পৌঁছানো হয়েছে</td><td><input type="number"></td></tr>
+            <tr><td class="lc">কতজন সহযোগী সদস্য হয়েছেন</td><td><input type="number"></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="subsection">
+    <div class="subsection-title">৩. সাধারণ সভা/দাওয়াতি সভা ও অন্যান্য কার্যক্রমের মাধ্যমে দাওয়াত</div>
+    <div class="subsection-body">
+      <div class="form-row">
+        <div class="ff"><label>মোট কতজনকে দাওয়াত প্রদান করা হয়েছে:</label><input type="number"></div>
+        <div class="ff"><label>মোট কতজন সহযোগী সদস্য হয়েছেন:</label><input type="number"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="subsection">
+    <div class="subsection-title">৪. গণসংযোগ ও দাওয়াতি অভিযান পালন*</div>
+    <div class="subsection-body">
+      <table class="rtable">
+        <thead><tr><th>বিবরণ</th><th>মোট গ্রুপ সংখ্যা</th><th>অংশগ্রহণকারীর সংখ্যা</th><th>কতজনের নিকট দাওয়াত পৌঁছানো হয়েছে</th><th>কতজন সহযোগী সদস্য হয়েছেন</th></tr></thead>
+        <tbody>
+          <tr><td class="lc">গণসংযোগ দশক/পক্ষ</td><td><input type="number"></td><td><input type="number"></td><td><input type="number"></td><td><input type="number"></td></tr>
+          <tr><td class="lc">জেলা/মহা. ঘোষিত গণসংযোগ ও দাও. অভিযান</td><td><input type="number"></td><td><input type="number"></td><td><input type="number"></td><td><input type="number"></td></tr>
+        </tbody>
+      </table>
+      <p class="form-note">*গণসংযোগ অভিযান পালনের সময় গ্রুপ সংখ্যা, ব্যক্তিগত ও গ্রুপভিত্তিক সহযোগী সদস্য বৃদ্ধি সংখ্যা শুধুমাত্র এই ঘরেই বসাতে হবে।</p>
+    </div>
+  </div>
+</div>
+
+<!-- ====== S2: DIVISION DATA ====== -->
+<div id="s2" class="section">
+  <div class="section-header">
+    <div class="section-icon">📖</div>
+    <div><h2>খ) বিভাগ ভিত্তিক তথ্য</h2></div>
+  </div>
+
+  <div class="subsection">
+    <div class="subsection-title">১. তালিমুল কুরআনের মাধ্যমে দাওয়াত</div>
+    <div class="subsection-body">
+      <table class="rtable">
+        <thead>
+          <tr><th rowspan="2">বিবরণ</th><th colspan="3">ব্যক্তিগত উদ্যোগ</th></tr>
+          <tr><th>সদস্য (রুকন)</th><th>কর্মী</th><th>মোট</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="lc">কতজন কুরআন শিক্ষা প্রদান করেছেন</td><td><input type="number"></td><td><input type="number"></td><td><input type="number"></td></tr>
+          <tr><td class="lc">কতজনকে কুরআন শিক্ষা প্রদান করা হয়েছে</td><td><input type="number"></td><td><input type="number"></td><td><input type="number"></td></tr>
+        </tbody>
+      </table>
+      <table class="rtable" style="margin-top:8px">
+        <thead><tr><th>কতজন সহীহ তিলাওয়াত শিখেছেন</th><th>কতজনের নিকট দাওয়াত পৌঁছানো হয়েছে</th><th>কতজন সহযোগী সদস্য হয়েছেন</th></tr></thead>
+        <tbody>
+          <tr><td><input type="number"></td><td><input type="number"></td><td><input type="number"></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="subsection">
+    <div class="subsection-title">২. বিভিন্ন শ্রেণি-পেশার মানুষের মাঝে দাওয়াত</div>
+    <div class="subsection-body">
+      <table class="rtable">
+        <thead><tr><th>শ্রেণি-পেশার বিবরণ</th><th>কতজনের মাঝে দাওয়াত পৌঁছানো হয়েছে</th><th>কতজন সহযোগী সদস্য হয়েছেন</th><th>টার্গেট</th></tr></thead>
+        <tbody>
+          <tr><td class="lc">রাজনৈতিক ও বিশিষ্ট ব্যক্তিবর্গ</td><td><input type="number"></td><td><input type="number"></td><td><input type="number"></td></tr>
+          <tr><td class="lc">প্রান্তিক জনগোষ্ঠী (অতি দরিদ্র)</td><td><input type="number"></td><td><input type="number"></td><td><input type="number"></td></tr>
+          <tr><td class="lc">ভিন্নধর্মাবলম্বী</td><td><input type="number"></td><td><input type="number"></td><td><input type="number"></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="subsection">
+    <div class="subsection-title">৩. পরিবারভিত্তিক দাওয়াত</div>
+    <div class="subsection-body">
+      <div class="form-row">
+        <div class="ff"><label>দাওয়াতি কাজে অংশগ্রহণকারী পরিবার সংখ্যা:</label><input type="number"></div>
+        <div class="ff"><label>কতটি নতুন পরিবারে দাওয়াত পৌঁছানো হয়েছে:</label><input type="number"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ====== S3: PUBLICATIONS ====== -->
+<div id="s3" class="section">
+  <div class="section-header">
+    <div class="section-icon">📚</div>
+    <div><h2>গ) দাওয়াহ ও প্রকাশনা</h2></div>
+  </div>
+  <div class="subsection">
+    <div class="subsection-title">বই বিলি ও বিক্রয়</div>
+    <div class="subsection-body">
+      <div class="dual-table">
+        <table class="rtable">
+          <thead><tr><th>বিবরণ</th><th>সংখ্যা</th><th>বৃদ্ধি</th></tr></thead>
+          <tbody>
+            <tr><td class="lc">বই বিলি কেন্দ্র</td><td><input type="number"></td><td><input type="number"></td></tr>
+            <tr><td class="lc">বই</td><td><input type="number"></td><td><input type="number"></td></tr>
+            <tr><td class="lc">বই বিলি/বিক্রি</td><td><input type="number"></td><td><input type="number"></td></tr>
+          </tbody>
+        </table>
+        <table class="rtable">
+          <thead><tr><th>বিবরণ</th><th>সংখ্যা</th><th>বৃদ্ধি</th></tr></thead>
+          <tbody>
+            <tr><td class="lc">বইয়ের সফট কপি বিলি*</td><td><input type="number"></td><td><input type="number"></td></tr>
+            <tr><td class="lc">দাওয়াতি লিংক বিতরণ*</td><td><input type="number"></td><td><input type="number"></td></tr>
+            <tr><td class="lc">সোনার বাংলা/সংগ্রাম/পৃথিবী কত কপি চলে</td><td><input type="number"></td><td><input type="number"></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="form-note">*সংগঠন অনুমোদিত</p>
+    </div>
+  </div>
+</div>
+
+<!-- ====== S4: PROGRAM ====== -->
+<div id="s4" class="section">
+  <div class="section-header">
+    <div class="section-icon">📋</div>
+    <div><h2>ঘ) কর্মসূচি বাস্তবায়ন</h2></div>
+  </div>
+  <div class="subsection">
+    <div class="subsection-title">কর্মসূচির বিবরণ</div>
+    <div class="subsection-body">
+      <table class="rtable">
+        <thead><tr><th>ক্র.</th><th>কর্মসূচির বিবরণ</th><th>সংখ্যা</th><th>টার্গেট</th><th>গড় উপস্থিতি</th></tr></thead>
+        <tbody>
+          <tr><td class="tc">১.</td><td class="lc">মাসিক সাধারণ সভা</td><td><input type="number"></td><td><input type="number"></td><td><input type="number"></td></tr>
+          <tr><td class="tc">২.</td><td class="lc">ইফতার মাহফিল (ব্যক্তিগত/সাংগঠনিক)</td><td><input type="number"></td><td><input type="number"></td><td><input type="number"></td></tr>
+          <tr><td class="tc">৩.</td><td class="lc">চা চক্র/সামষ্টিক খাওয়া/শিক্ষা সফর</td><td><input type="number"></td><td><input type="number"></td><td><input type="number"></td></tr>
+          <tr><td class="tc">৪.</td><td class="lc">অন্যান্য</td><td><input type="number"></td><td><input type="number"></td><td><input type="number"></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ====== S5: ORGANIZATION ====== -->
+<div id="s5" class="section">
+  <div class="section-header">
+    <div class="section-icon">👥</div>
+    <div><h2>সংগঠন</h2></div>
+  </div>
+
+  <div class="subsection">
+    <div class="subsection-title">১. জনশক্তি</div>
+    <div class="subsection-body">
+      <table class="rtable">
+        <thead><tr><th>জনশক্তির ধরন</th><th>বিগত মাসের সংখ্যা</th><th>বর্তমান সংখ্যা</th><th>বৃদ্ধি</th><th>ঘাটতি</th><th>টার্গেট</th></tr></thead>
+        <tbody>
+          <tr><td class="lc">সদস্য (রুকন)</td><td><input type="number"></td><td><input type="number"></td><td><input type="number"></td><td><input type="number"></td><td><input type="number"></td></tr>
+          <tr><td class="lc">কর্মী</td><td><input type="number"></td><td><input type="number"></td><td><input type="number"></td><td><input type="number"></td><td><input type="number"></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="subsection">
+    <div class="subsection-title">২. সহযোগী সদস্য ও ভিন্নধর্মাবলম্বী</div>
+    <div class="subsection-body">
+      <table class="rtable">
+        <thead><tr><th>ধরন</th><th>বিগত মাসের সংখ্যা</th><th>বর্তমান সংখ্যা</th><th>বৃদ্ধি</th><th>টার্গেট</th></tr></thead>
+        <tbody>
+          <tr><td class="lc">সহযোগী সদস্য</td><td><input type="number"></td><td><input type="number"></td><td><input type="number"></td><td><input type="number"></td></tr>
+          <tr><td class="lc">ভিন্নধর্মাবলম্বী কর্মী/সহযোগী সদস্য</td><td><input type="number"></td><td><input type="number"></td><td><input type="number"></td><td><input type="number"></td></tr>
+        </tbody>
+      </table>
+      <p class="form-note">*দাওয়াত ও তাবলিগের 'ক' এর অধীনে উল্লেখিত সকল সহযোগী সদস্যের সংখ্যা এ ঘরে সহযোগী সদস্যের ঘরে বসাতে হবে।</p>
+    </div>
+  </div>
+
+  <div class="subsection">
+    <div class="subsection-title">৩. মাসিক কর্মী বৈঠকে উপস্থিতি</div>
+    <div class="subsection-body">
+      <div class="ifield">
+        <label>মাসিক কর্মী বৈঠকে উপস্থিতি:</label>
+        <input type="number" placeholder="সংখ্যা" style="max-width:150px">
+      </div>
+    </div>
+  </div>
+
+  <div class="subsection">
+    <div class="subsection-title">৪. পারিবারিক ইউনিট</div>
+    <div class="subsection-body">
+      <table class="rtable">
+        <thead><tr><th>সংখ্যা</th><th>বৃদ্ধি</th><th>টার্গেট</th></tr></thead>
+        <tbody>
+          <tr><td><input type="number"></td><td><input type="number"></td><td><input type="number"></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="subsection">
+    <div class="subsection-title">৫. উর্ধতন দায়িত্বশীলদের সফর সংখ্যা</div>
+    <div class="subsection-body">
+      <div class="ifield">
+        <label>উর্ধতন দায়িত্বশীলদের সফর সংখ্যা:</label>
+        <input type="number" placeholder="সংখ্যা" style="max-width:150px">
+      </div>
+    </div>
+  </div>
+
+  <div class="subsection">
+    <div class="subsection-title">৬. ইয়ানত দাতা বৃদ্ধি</div>
+    <div class="subsection-body">
+      <table class="rtable">
+        <thead><tr><th>নতুন ইয়ানত দাতা</th><th>সংখ্যা</th><th>টাকার পরিমাণ</th></tr></thead>
+        <tbody>
+          <tr><td class="lc">সহযোগী সদস্য</td><td><input type="number"></td><td><input type="number"></td></tr>
+          <tr><td class="lc">সুধী</td><td><input type="number"></td><td><input type="number"></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ====== S6: TRAINING ====== -->
+<div id="s6" class="section">
+  <div class="section-header">
+    <div class="section-icon">📖</div>
+    <div><h2>প্রশিক্ষণ</h2></div>
+  </div>
+  <div class="subsection">
+    <div class="subsection-title">তারবিয়াতী বৈঠক ও প্রশিক্ষণ</div>
+    <div class="subsection-body">
+      <table class="rtable">
+        <thead><tr><th>কর্মসূচির ধরন</th><th>সংখ্যা</th><th>টার্গেট</th><th>উপস্থিতি</th></tr></thead>
+        <tbody>
+          <tr><td class="lc">তারবিয়াতী বৈঠক (সহীহ কুরআন অনুশীলন/মাসয়ালা-মাসায়েল/দারসে কুরআন/ দারসে হাদীস/সামগ্রিক পাঠ/বিষয়ভিত্তিক আলোচনা)</td><td><input type="number"></td><td><input type="number"></td><td><input type="number"></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ====== S7: SOCIAL ====== -->
+<div id="s7" class="section">
+  <div class="section-header">
+    <div class="section-icon">🤝</div>
+    <div><h2>সমাজ সংস্কার ও সমাজসেবা</h2></div>
+  </div>
+
+  <div class="subsection">
+    <div class="subsection-title">১. ব্যক্তিগত উদ্যোগে সামাজিক কাজ</div>
+    <div class="subsection-body">
+      <div class="form-row">
+        <div class="ff"><label>মোট কতজন ব্যক্তিগত উদ্যোগে সামাজিক কাজ করেছেন:</label><input type="number"></div>
+        <div class="ff"><label>মোট সেবাপ্রাপ্ত সংখ্যা:</label><input type="number"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="subsection">
+    <div class="subsection-title">২. ইউনিটের উদ্যোগে সামাজিক কাজ</div>
+    <div class="subsection-body">
+      <table class="rtable">
+        <thead><tr><th>বিবরণ</th><th>সংখ্যা</th><th>বিবরণ</th><th>সংখ্যা</th></tr></thead>
+        <tbody>
+          <tr><td class="lc">ছোট-ছোট উন্নয়নমূলক কাজ</td><td><input type="number"></td><td class="lc">নবজাতককে গিফট প্রদান (কতজনকে)</td><td><input type="number"></td></tr>
+          <tr><td class="lc">সামাজিক অনুদানে অংশগ্রহণ/সহায়তা প্রদান (সংখ্যা/কতজনকে)</td><td><input type="number"></td><td class="lc">টেকনিক্যাল সেবা প্রদান (কতজন/কতজনকে)</td><td><input type="number"></td></tr>
+          <tr><td class="lc">সামাজিক বিরোধ মীমাংসা</td><td><input type="number"></td><td class="lc">বৃক্ষরোপণ (কতটি)</td><td><input type="number"></td></tr>
+          <tr><td class="lc">মানসিক সহায়তা প্রদান (কতজনকে)</td><td><input type="number"></td><td class="lc">জনসচেতনতামূলক প্রোগ্রাম (কতটি)</td><td><input type="number"></td></tr>
+          <tr><td class="lc">কর্জে হাসানা প্রদান (কতজনকে)</td><td><input type="number"></td><td class="lc">ভিন্নধর্মাবলম্বীদের সেবা প্রদান (কতজন/কতজনকে)</td><td><input type="number"></td></tr>
+          <tr><td class="lc">পরিষ্কার-পরিচ্ছন্নতা/মশক নিধন অভিযান</td><td><input type="number"></td><td class="lc">মাইগ্রেশন পোষাল (কতজনকে)</td><td><input type="number"></td></tr>
+          <tr><td class="lc">রোগীর পরিচর্যা/চিকিৎসা সহায়তা প্রদান (কতজনকে)</td><td><input type="number"></td><td class="lc">জানাযায় অংশগ্রহণ</td><td><input type="number"></td></tr>
+          <tr><td class="lc">স্বেচ্ছায় রক্ত দান (কতজন/কতজনকে)</td><td><input type="number"></td><td class="lc">অন্যান্য</td><td><input type="number"></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ====== S8: STATE REFORM ====== -->
+<div id="s8" class="section">
+  <div class="section-header">
+    <div class="section-icon">⚖️</div>
+    <div><h2>রাষ্ট্রীয় সংস্কার ও সংশোধন</h2></div>
+  </div>
+  <div class="subsection">
+    <div class="subsection-title">রাজনৈতিক ও প্রশাসনিক যোগাযোগ ও কার্যক্রম</div>
+    <div class="subsection-body">
+      <div class="form-row">
+        <div class="ff"><label>১. রাজনৈতিক ব্যক্তিবর্গের সাথে যোগাযোগ সংখ্যা:</label><input type="number"></div>
+        <div class="ff"><label>২. বিশিষ্ট ব্যক্তিবর্গের সাথে যোগাযোগ সংখ্যা:</label><input type="number"></div>
+      </div>
+      <div class="form-row">
+        <div class="ff"><label>৩. উর্ধতন সংগঠনের জনসভা/সমাবেশ/মিছিলে অংশগ্রহণকারীর সংখ্যা:</label><input type="number"></div>
+        <div class="ff"><label>৪. অন্যান্য অংশগ্রহণকারীর সংখ্যা:</label><input type="number"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ====== S9: BAITULMAAL ====== -->
+<div id="s9" class="section">
+  <div class="section-header">
+    <div class="section-icon">💰</div>
+    <div><h2>বাইতুলমাল</h2></div>
+  </div>
+
+  <div class="subsection">
+    <div class="subsection-title" style="justify-content:center;font-size:15px">💰 আয় ও ব্যয়ের হিসাব</div>
+    <div class="subsection-body">
+      <div class="ifield" style="margin-bottom:14px">
+        <label>মাসিক ওয়াদার পরিমাণ:</label>
+        <input type="number" placeholder="পরিমাণ" style="max-width:200px">
+      </div>
+      <div class="dual-table">
+        <table class="bm-table">
+          <thead><tr><th colspan="2">আয়ের বিবরণ</th></tr></thead>
+          <tbody>
+            <tr><td>ইয়ানত</td><td><input type="number"></td></tr>
+            <tr><td>এককালীন</td><td><input type="number"></td></tr>
+            <tr><td>নির্বাচনী ফান্ড</td><td><input type="number"></td></tr>
+            <tr><td>শহীদ ফান্ড</td><td><input type="number"></td></tr>
+            <tr><td>কল্যাণ তহবিল</td><td><input type="number"></td></tr>
+            <tr><td>সমাজসেবা</td><td><input type="number"></td></tr>
+            <tr><td>বই বিক্রি</td><td><input type="number"></td></tr>
+            <tr style="background:#d0daf0;font-weight:700"><td>সর্বমোট</td><td><input type="number"></td></tr>
+          </tbody>
+        </table>
+        <table class="bm-table">
+          <thead><tr><th colspan="2">ব্যয়ের বিবরণ</th></tr></thead>
+          <tbody>
+            <tr><td>উর্ধতনে</td><td><input type="number"></td></tr>
+            <tr><td>এককালীন</td><td><input type="number"></td></tr>
+            <tr><td>নির্বাচনী ফান্ড</td><td><input type="number"></td></tr>
+            <tr><td>শহীদ ফান্ড</td><td><input type="number"></td></tr>
+            <tr><td>কল্যাণ তহবিল</td><td><input type="number"></td></tr>
+            <tr><td>সমাজসেবা</td><td><input type="number"></td></tr>
+            <tr><td>অন্যান্য</td><td><input type="number"></td></tr>
+            <tr style="background:#d0daf0;font-weight:700"><td>সর্বমোট</td><td><input type="number"></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="remark-box">
+    <label>ইউনিট সভাপতির মন্তব্য:</label>
+    <textarea placeholder="মন্তব্য লিখুন..."></textarea>
+  </div>
+  <div style="margin-top:10px;display:flex;justify-content:space-between;font-size:13px;color:var(--muted);">
+    <span>স্বাক্ষর: <input type="text" placeholder="স্বাক্ষর" style="width:180px;display:inline-block"></span>
+    <span>তারিখ: <input type="text" placeholder="তারিখ" style="width:140px;display:inline-block"></span>
+  </div>
+</div>
+
+</div><!-- main -->
+</div><!-- app -->
+
+<div class="action-bar">
+  <div style="font-size:13px;color:var(--muted)">ইউনিট: <span id="disp-unit" style="color:var(--navy);font-weight:600">—</span> | <span style="color:var(--rust);font-weight:600">মহিলা বিভাগ</span></div>
+  <div class="btn-group">
+    <button class="btn btn-outline" onclick="clearForm()">🗑️ ফর্ম মুছুন</button>
+    <button class="btn btn-secondary" onclick="window.print()">🖨️ প্রিন্ট করুন</button>
+    <button class="btn btn-primary" onclick="saveData()">💾 সংরক্ষণ করুন</button>
+  </div>
+</div>
+
+<script>
+function show(id,el){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  el.classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+document.getElementById('unitname').addEventListener('input',function(){
+  document.getElementById('disp-unit').textContent=this.value||'—';
+});
+function saveData(){
+  try{
+    const d={};
+    document.querySelectorAll('input,textarea,select').forEach((el,i)=>d['f'+i]=el.value);
+    localStorage.setItem('unitReportMale',JSON.stringify(d));
+    toast('✅ সফলভাবে সংরক্ষণ হয়েছে!');
+  }catch(e){toast('❌ সংরক্ষণে সমস্যা');}
+}
+function clearForm(){
+  if(confirm('সমস্ত তথ্য মুছে ফেলবেন?')){
+    document.querySelectorAll('input:not([type="submit"]),textarea').forEach(el=>el.value='');
+    toast('🗑️ ফর্ম মুছে ফেলা হয়েছে');
+  }
+}
+function toast(msg){
+  const t=document.createElement('div');
+  t.textContent=msg;
+  t.style.cssText='position:fixed;bottom:60px;right:16px;background:#1a2e5a;color:white;padding:10px 16px;border-radius:8px;font-family:Noto Sans Bengali,sans-serif;font-size:13px;z-index:9999;box-shadow:0 4px 12px rgba(0,0,0,.25)';
+  document.body.appendChild(t);
+  setTimeout(()=>t.remove(),3000);
+}
+try{
+  const s=localStorage.getItem('unitReportMale');
+  if(s){const d=JSON.parse(s);document.querySelectorAll('input,textarea,select').forEach((el,i)=>{if(d['f'+i])el.value=d['f'+i];});
+  if(document.getElementById('unitname').value)document.getElementById('disp-unit').textContent=document.getElementById('unitname').value;}
+}catch(e){}
+</script>
+</body>
+</html>
